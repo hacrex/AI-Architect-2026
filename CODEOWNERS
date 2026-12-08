@@ -1,0 +1,39 @@
+# CODEOWNERS — AI Architect 2026
+# Auto-assign reviewers for pull requests by directory
+
+# Root-level files
+/*.md @hacrex
+/*.toml @hacrex
+/*.yaml @hacrex
+/*.yml @hacrex
+/*.json @hacrex
+/.github/ @hacrex
+
+# Day modules
+/01-foundations/ @hacrex
+/02-ai-ml/ @hacrex
+/03-llm-engineering/ @hacrex
+/04-ai-infrastructure/ @hacrex
+/05-data-architecture/ @hacrex
+/06-mlops-platform/ @hacrex
+/07-system-architecture/ @hacrex
+/08-technology-decisions/ @hacrex
+/09-scale-finops/ @hacrex
+/10-observability/ @hacrex
+/11-security-governance/ @hacrex
+/12-business-architecture/ @hacrex
+
+# Shared components
+/common/ @hacrex
+
+# Architecture diagrams
+/architecture/ @hacrex
+
+# Capstone
+/capstone/ @hacrex
+
+# Website
+/Site/ @hacrex
+
+# Open source AI resources
+/open-source-ai/ @hacrex

@@ -97,8 +97,8 @@ async def inference(request: InferenceRequest):
         )
 
     except Exception as e:
-        logger.error(f"Inference failed: {e}")
-        raise HTTPException(status_code=500, detail=str(e))
+        logger.error("Inference failed", exc_info=True)
+        raise HTTPException(status_code=500, detail="Internal server error")
 
 
 @app.post("/inference/stream")
@@ -148,8 +148,8 @@ async def inference_batch(request: BatchInferenceRequest):
         )
 
     except Exception as e:
-        logger.error(f"Batch inference failed: {e}")
-        raise HTTPException(status_code=500, detail=str(e))
+        logger.error("Batch inference failed", exc_info=True)
+        raise HTTPException(status_code=500, detail="Internal server error")
 
 
 @app.get("/metrics")

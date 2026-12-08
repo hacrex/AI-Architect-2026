@@ -74,8 +74,8 @@ async def query_single_model(request: QueryRequest):
         )
 
     except Exception as e:
-        logger.error(f"Query failed: {e}")
-        raise HTTPException(status_code=500, detail=str(e))
+        logger.error("Query failed", exc_info=True)
+        raise HTTPException(status_code=500, detail="Internal server error")
 
 
 @app.post("/query/auto", response_model=QueryResponse)
@@ -111,8 +111,8 @@ async def query_auto_routed(request: AutoQueryRequest):
         )
 
     except Exception as e:
-        logger.error(f"Auto query failed: {e}")
-        raise HTTPException(status_code=500, detail=str(e))
+        logger.error("Auto query failed", exc_info=True)
+        raise HTTPException(status_code=500, detail="Internal server error")
 
 
 @app.post("/compare", response_model=ComparisonResult)
@@ -127,8 +127,8 @@ async def compare_models(request: CompareRequest):
         return result
 
     except Exception as e:
-        logger.error(f"Comparison failed: {e}")
-        raise HTTPException(status_code=500, detail=str(e))
+        logger.error("Comparison failed", exc_info=True)
+        raise HTTPException(status_code=500, detail="Internal server error")
 
 
 @app.get("/models")
@@ -173,8 +173,8 @@ async def run_benchmark(request: BenchmarkRequest):
         }
 
     except Exception as e:
-        logger.error(f"Benchmark failed: {e}")
-        raise HTTPException(status_code=500, detail=str(e))
+        logger.error("Benchmark failed", exc_info=True)
+        raise HTTPException(status_code=500, detail="Internal server error")
 
 
 @app.get("/metrics", response_model=MetricsResponse)

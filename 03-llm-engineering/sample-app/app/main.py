@@ -67,8 +67,8 @@ async def query_system(request: QueryRequest):
         )
 
     except Exception as e:
-        logger.error(f"Query failed: {e}")
-        raise HTTPException(status_code=500, detail=str(e))
+        logger.error("Query failed", exc_info=True)
+        raise HTTPException(status_code=500, detail="Internal server error")
 
 
 @app.post("/query/stream")
