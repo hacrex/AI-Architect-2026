@@ -1,5 +1,28 @@
 # Day 02 → AI/ML & LLM Fundamentals
 
+## 📚 Day Overview
+
+| Attribute | Value |
+|-----------|-------|
+| **Estimated Time** | 60-90 minutes |
+| **Prerequisites** | Day 01 completed (architect mindset, failure domains, loose coupling) |
+| **Learning Objectives** | By the end of today, you will be able to: <br>1. Explain AI vs ML vs Deep Learning vs Generative AI <br>2. Describe transformers, tokens, context windows, and embeddings <br>3. Compare RAG vs fine-tuning for different use cases <br>4. Make model selection decisions (managed vs open-weight, size vs cost) <br>5. Build a weighted decision matrix for model selection |
+
+**Knowledge Check** (5 questions):
+1. What is the difference between training and inference?
+2. What is a token, and approximately how many words is 1,000 tokens?
+3. What is the context window, and why does it matter for cost?
+4. When is RAG better than fine-tuning?
+5. What is model routing, and when should you use it?
+
+**Discussion Prompts**:
+- Your CEO wants to fine-tune a model on all company data. What questions do you ask before agreeing?
+- If you have 10,000 employees asking 5 queries each per day, how does model choice affect your monthly bill?
+
+**Prerequisites Check**: Day 01 concepts (architect mindset, failure domains, loose coupling) are assumed. Review Day 01 notes if needed.
+
+---
+
 > **Building on Day 01**: Yesterday we established the architect mindset — thinking about complete systems, failure domains, and loose coupling. Today we go one layer deeper into AI/ML fundamentals that directly influence architecture decisions.
 
 An AI Architect doesn't just build components. An AI Architect understands the complete system and makes decisions about how those components should work together.
@@ -1029,5 +1052,29 @@ That's the difference.
 │                                                                 │
 └─────────────────────────────────────────────────────────────────┘
 ```
+
+## ✅ Knowledge Check Answers
+
+1. **Training vs Inference**: Training = adjusting model weights on data (expensive, one-time). Inference = running the model to generate predictions (per-request, ongoing).
+2. **Token**: ~0.75 words or ~4 characters. 1,000 tokens ≈ 750 words.
+3. **Context Window**: Maximum tokens a model can process. Larger = more context but higher cost and latency.
+4. **RAG vs Fine-tuning**: RAG for frequently changing data, citations, permission control. Fine-tuning for style/format, specialized reasoning, smaller prompts.
+5. **Model routing**: Selecting the best model for each query based on complexity, cost, latency. Use when you have varied query types and cost constraints.
+
+## 💬 Discussion Prompts (with guidance)
+
+- **CEO wants to fine-tune on all company data**: Ask: What specific task? Is data labeled? Do you need style transfer or knowledge injection? Could RAG suffice? What's the maintenance plan?
+- **10,000 employees × 5 queries/day**: At $0.002 per 1K tokens (GPT-3.5) with ~1K tokens/query = $100/day. At $0.06 (GPT-4) = $3,000/day. Model choice changes cost 30x.
+
+## ⏰ Time-Boxed Milestones (60-90 minutes)
+
+| Time | Activity |
+|------|----------|
+| 0-10 min | Read Day Overview and Learning Objectives |
+| 10-35 min | Read AI/ML fundamentals (landscape, transformers, tokens, embeddings) |
+| 35-45 min | Complete Knowledge Check (self-assess) |
+| 45-65 min | Read model selection, RAG vs fine-tuning, decision framework |
+| 65-75 min | Review Key Takeaways |
+| 75-90 min | Move to `exercise.md` and start model comparison |
 
 > **Next**: See Day 03 (`03-llm-engineering/`) to learn LLM engineering fundamentals.

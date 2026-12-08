@@ -1,5 +1,28 @@
 # Day 10 → AI Observability
 
+## 📚 Day Overview
+
+| Attribute | Value |
+|-----------|-------|
+| **Estimated Time** | 60-90 minutes |
+| **Prerequisites** | Day 09 completed (scale, reliability, FinOps, caching, circuit breakers) |
+| **Learning Objectives** | By the end of today, you will be able to: <br>1. Implement metrics, logs, and traces for AI systems <br>2. Trace LLM calls with token-level detail <br>3. Monitor RAG quality (relevance, groundedness) <br>4. Define SLOs, SLIs, and error budgets <br>5. Detect drift in model behavior and data distribution |
+
+**Knowledge Check** (5 questions):
+1. What are the four golden signals of observability?
+2. What is the difference between a trace and a span?
+3. What is an SLO vs an SLI?
+4. What AI-specific metrics should you track (beyond standard infra metrics)?
+5. What is drift detection, and why does it matter for AI?
+
+**Discussion Prompts**:
+- Your p95 latency is 5 seconds but your SLO is 2 seconds. Where do you start investigating?
+- Your model's groundedness score dropped from 95% to 80% over 2 weeks. What could have changed?
+
+**Prerequisites Check**: Day 09 concepts (scaling, reliability patterns, FinOps, cost tracking) are assumed.
+
+---
+
 ## The Final Three Days
 
 We are now entering the final three days of the 12-day journey.
@@ -1299,3 +1322,28 @@ Only two days remain.
 
 - Day 11 → AI Security & Governance
 - Day 12 → Business Alignment & AI Architecture Portfolio
+
+## ✅ Knowledge Check Answers
+
+1. **Four Golden Signals**: Latency, Traffic, Errors, Saturation.
+2. **Trace vs Span**: Trace = complete request journey through distributed system. Span = one operation within a trace (e.g., "vector search", "LLM inference").
+3. **SLO vs SLI**: SLI = measurement (e.g., 99.5% < 2s). SLO = target (e.g., 99% < 2s). Error budget = 100% - SLO.
+4. **AI-Specific Metrics**: Token usage per request, cost per request, hallucination rate, groundedness score, retrieval relevance, context window usage.
+5. **Drift Detection**: Statistical change in model inputs/outputs over time. Catches silent degradation before users notice.
+
+## 💬 Discussion Prompts (with guidance)
+
+- **p95 latency 5s, SLO 2s**: Start with traces — find slow spans. Check if it's model inference, vector search, or network. Look at recent deployments.
+- **Groundedness dropped 95% → 80%**: Check if vector DB data changed, if embedding model changed, if prompts changed, or if retrieval quality degraded.
+
+## ⏰ Time-Boxed Milestones (60-90 minutes)
+
+| Time | Activity |
+|------|----------|
+| 0-10 min | Read Day Overview and Learning Objectives |
+| 10-35 min | Read metrics, logs, traces, LLM tracing, RAG monitoring |
+| 35-45 min | Complete Knowledge Check (self-assess) |
+| 45-65 min | Read SLOs, alerts, drift detection, dashboards |
+| 65-75 min | Review Key Takeaways |
+| 75-90 min | Move to `exercise.md` and start observability setup |
+

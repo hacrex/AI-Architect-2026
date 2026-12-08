@@ -1,5 +1,28 @@
 # Day 11 → AI Security & Governance
 
+## 📚 Day Overview
+
+| Attribute | Value |
+|-----------|-------|
+| **Estimated Time** | 60-90 minutes |
+| **Prerequisites** | Day 10 completed (observability, metrics, traces, SLOs, drift) |
+| **Learning Objectives** | By the end of today, you will be able to: <br>1. Implement authentication and authorization for AI systems <br>2. Detect and block prompt injection attacks <br>3. Detect and redact PII in prompts and responses <br>4. Design audit logging for compliance (SOC 2, EU AI Act, NIST) <br>5. Conduct threat modeling for AI-specific risks |
+
+**Knowledge Check** (5 questions):
+1. What is prompt injection, and how do you defend against it?
+2. What PII types should you detect in AI prompts?
+3. What should audit logs capture for AI systems?
+4. What is authorization-aware retrieval, and why does it matter?
+5. What are the key compliance frameworks for AI (SOC 2, EU AI Act, NIST)?
+
+**Discussion Prompts**:
+- A user asks "What is my colleague's salary?" How does your system prevent this data leakage?
+- Your prompt guard blocks a legitimate query because it contains the word "ignore." How do you tune it?
+
+**Prerequisites Check**: Day 10 concepts (observability, SLOs, alerts, drift detection) are assumed.
+
+---
+
 ## Introduction
 
 We are now at Day 11 of 12.
@@ -1285,3 +1308,28 @@ Only one day remains.
 - Day 12 → Business Alignment & AI Architecture Portfolio
 
 The final day will bring the entire journey together. We'll move from Technical Architecture to Business Architecture. The final question won't be "Can you build an AI system?" It will be "Can you make the right AI architecture decisions for the business and explain why?"
+
+## ✅ Knowledge Check Answers
+
+1. **Prompt Injection**: User input that overrides system instructions. Defend with input validation, system prompt separation, output filtering, guardrails (Rebuff, NeMo).
+2. **PII Types**: Email, phone, SSN, names, addresses, credit card numbers.
+3. **Audit Logs Capture**: User ID, timestamp, action, resource, model, tokens, cost, outcome, IP address. Store immutably.
+4. **Authorization-aware Retrieval**: Filter vector search by user's permitted departments/classifications via metadata filters.
+5. **AI Compliance Frameworks**: SOC 2, EU AI Act, NIST AI RMF, ISO 42001.
+
+## 💬 Discussion Prompts (with guidance)
+
+- **Colleague's salary query**: Authorization-aware retrieval blocks it at the vector DB level (user's department doesn't include HR salary docs). PII detection catches if it leaks in response.
+- **Prompt guard blocks "ignore"**: Tune patterns to be more specific (e.g., "ignore previous instructions" not just "ignore"). Allow-list common words.
+
+## ⏰ Time-Boxed Milestones (60-90 minutes)
+
+| Time | Activity |
+|------|----------|
+| 0-10 min | Read Day Overview and Learning Objectives |
+| 10-35 min | Read auth, prompt guard, PII detection, audit logging |
+| 35-45 min | Complete Knowledge Check (self-assess) |
+| 45-65 min | Read compliance, threat modeling, agent permissions |
+| 65-75 min | Review Key Takeaways |
+| 75-90 min | Move to `exercise.md` and start security setup |
+

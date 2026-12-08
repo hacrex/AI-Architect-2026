@@ -1,5 +1,28 @@
 # Day 12 — Business Alignment & AI Architecture Portfolio
 
+## 📚 Day Overview
+
+| Attribute | Value |
+|-----------|-------|
+| **Estimated Time** | 60-90 minutes |
+| **Prerequisites** | Day 11 completed (security, governance, compliance, threat modeling) |
+| **Learning Objectives** | By the end of today, you will be able to: <br>1. Calculate AI ROI (benefits vs. costs) <br>2. Prioritize use cases using value × feasibility ÷ risk <br>3. Build an architecture portfolio with key artifacts <br>4. Write executive briefs for business stakeholders <br>5. Conduct architecture reviews |
+
+**Knowledge Check** (5 questions):
+1. What is the ROI formula for AI systems?
+2. How do you prioritize AI use cases?
+3. What artifacts should be in an architecture portfolio?
+4. What goes in an executive brief (vs. a technical architecture doc)?
+5. What is the purpose of an architecture review?
+
+**Discussion Prompts**:
+- Your AI system saves $100K/year but costs $150K/year to run. The CEO wants to shut it down. What's your argument?
+- You're presenting to the board. You have 5 minutes. What 3 numbers matter most?
+
+**Prerequisites Check**: Day 11 concepts (security, governance, compliance, threat modeling) are assumed.
+
+---
+
 ## 1. The Journey Was Never Just About AI
 
 ### 12-Day Progression
@@ -767,3 +790,28 @@ That's the difference between building an AI feature and thinking like an AI Arc
 Publish the thinking. Document the decisions. Build the systems. Review the failures. Iterate.
 
 **Learn → Design → Build → Measure → Document → Review → Repeat.**
+
+## ✅ Knowledge Check Answers
+
+1. **AI ROI Formula**: ROI = (Benefits - Costs) / Costs × 100. Benefits = time saved, errors reduced, revenue enabled. Costs = development, infrastructure, model API, operations.
+2. **Prioritize Use Cases**: Score on business value, feasibility, risk, cost, time to value. Select high-value, high-feasibility, low-risk first.
+3. **Portfolio Artifacts**: Architecture diagrams, ADRs, cost models, threat models, observability plans, working sample apps, written architecture notes.
+4. **Executive Brief vs Tech Doc**: Executive brief = business outcomes (ROI, risk, time to market), one page. Tech doc = implementation details, diagrams, API contracts.
+5. **Architecture Review**: Peer review of architecture decisions, trade-offs, risks. Ensures decisions are sound and documented.
+
+## 💬 Discussion Prompts (with guidance)
+
+- **Save $100K, cost $150K**: Don't just shut it down. Optimize (semantic caching, model routing), increase adoption (more tasks), or find higher-value use cases. Negative ROI now doesn't mean negative ROI forever.
+- **Board presentation, 5 minutes**: 1) ROI or projected ROI, 2) Risk level and mitigation, 3) Time to value / next milestone.
+
+## ⏰ Time-Boxed Milestones (60-90 minutes)
+
+| Time | Activity |
+|------|----------|
+| 0-10 min | Read Day Overview and Learning Objectives |
+| 10-35 min | Read ROI calculation, use case prioritization, portfolio building |
+| 35-45 min | Complete Knowledge Check (self-assess) |
+| 45-65 min | Read executive briefs, architecture reviews, 30-day plan |
+| 65-75 min | Review Key Takeaways |
+| 75-90 min | Move to `exercise.md` and start capstone project |
+

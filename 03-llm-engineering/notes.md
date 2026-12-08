@@ -1,5 +1,28 @@
 # Day 03 — LLM Engineering
 
+## 📚 Day Overview
+
+| Attribute | Value |
+|-----------|-------|
+| **Estimated Time** | 60-90 minutes |
+| **Prerequisites** | Day 02 completed (AI/ML fundamentals, transformers, embeddings, RAG concepts) |
+| **Learning Objectives** | By the end of today, you will be able to: <br>1. Describe RAG, tool calling, agents, context engineering, and memory/state <br>2. Design a multi-agent orchestration system <br>3. Define agent-tool boundaries and security boundaries <br>4. Implement context budgeting (token allocation per layer) <br>5. Choose between batch and real-time processing patterns |
+
+**Knowledge Check** (5 questions):
+1. What are the 6 core building blocks of LLM engineering?
+2. What is context engineering, and what are its components?
+3. When should you use multiple agents vs. a single agent?
+4. What is the ReAct pattern?
+5. How do you prevent agent infinite loops?
+
+**Discussion Prompts**:
+- You have a support agent that needs to look up orders AND reset passwords. One agent or two? Why?
+- If an agent makes 5 tool calls in sequence, each taking 2 seconds, what's the total latency? How do you reduce it?
+
+**Prerequisites Check**: Day 02 concepts (transformers, embeddings, vector databases, RAG vs fine-tuning) are assumed.
+
+---
+
 > **Building on Day 02**: Yesterday we learned AI/ML fundamentals — transformers, embeddings, vector databases, RAG concepts, model routing, and cost models. Today we move from understanding the model to designing systems around the model.
 
 An AI Architect doesn't just understand models. An AI Architect understands how to turn a model into a useful, reliable, controllable production system.
@@ -707,5 +730,29 @@ Write a short decision document:
 │                                                                 │
 └─────────────────────────────────────────────────────────────────┘
 ```
+
+## ✅ Knowledge Check Answers
+
+1. **6 Core Blocks**: RAG, Context Engineering, Tool Calling, Agents, Memory/State, Model Routing.
+2. **Context Engineering**: Allocating token budget across system prompt, persona, conversation history, retrieved context, tools, and buffer.
+3. **Single vs Multi-Agent**: Single agent for simple, domain-specific queries. Multiple agents for cross-domain queries (e.g., billing + technical).
+4. **ReAct Pattern**: Reason + Act. Model reasons about what to do, then acts (calls tools), then observes, then reasons again.
+5. **Prevent Loops**: Max steps limit, max tool calls, timeout, circuit breaker on failures, human escalation.
+
+## 💬 Discussion Prompts (with guidance)
+
+- **Support agent: orders + passwords**: Two agents — order lookup and password reset are different domains with different tools and permissions.
+- **5 tool calls × 2 seconds = 10 seconds**: Reduce by parallelizing independent calls, caching tool results, or using faster tools.
+
+## ⏰ Time-Boxed Milestones (60-90 minutes)
+
+| Time | Activity |
+|------|----------|
+| 0-10 min | Read Day Overview and Learning Objectives |
+| 10-35 min | Read the 6 core building blocks (RAG, tools, agents, context, memory, routing) |
+| 35-45 min | Complete Knowledge Check (self-assess) |
+| 45-65 min | Read multi-agent orchestration, context budgeting, batch vs real-time |
+| 65-75 min | Review Key Takeaways |
+| 75-90 min | Move to `exercise.md` and start agent design |
 
 > **Next**: See Day 04 (`04-ai-infrastructure/`) to understand the infrastructure that makes these patterns production-ready.

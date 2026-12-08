@@ -1,5 +1,26 @@
 # Day 01 — Foundations for AI Architecture
 
+## 📚 Day Overview
+
+| Attribute | Value |
+|-----------|-------|
+| **Estimated Time** | 60-90 minutes |
+| **Prerequisites** | Basic Python, HTTP concepts, cloud/infrastructure fundamentals |
+| **Learning Objectives** | By the end of today, you will be able to: <br>1. Explain what an AI Architect does vs. an AI Engineer <br>2. Ask the 5 key architecture questions (Problem → Requirements → Options → Failure → Success) <br>3. Describe the 8-layer AI Architecture Stack <br>4. Identify failure domains in AI systems <br>5. Apply loose coupling via model gateway abstraction |
+
+**Knowledge Check** (5 questions — answer before moving to exercises):
+1. What is the primary difference between an AI Engineer and an AI Architect?
+2. What are the 5 questions every architect should ask?
+3. Name the 8 layers of the AI Architecture Stack.
+4. Why should you design the failure path, not just the happy path?
+5. What does loose coupling mean in the context of model providers?
+
+**Discussion Prompts**:
+- If you had to build an AI system today, which layer of the stack would you understand least? What's your plan to close that gap?
+- When is it appropriate to skip the Model Gateway and call an LLM provider directly?
+
+---
+
 Welcome to Day 1 of the 12-Day AI Architect 2026 series.
 
 Today is deliberately different from a typical AI tutorial.
@@ -393,5 +414,29 @@ And most importantly:
 │                                                                 │
 └─────────────────────────────────────────────────────────────────┘
 ```
+
+## ✅ Knowledge Check Answers
+
+1. **AI Engineer vs AI Architect**: An Engineer asks "How do I implement this component?" An Architect asks "What should the complete system look like, why this design, what are alternatives, what can fail, how will it scale, what will it cost, what business outcome?"
+2. **5 Questions**: What problem are we solving? What are the requirements? What are the options? What can fail? How do we measure success?
+3. **8 Layers**: Business → Application → AI App → Model → Data → Platform → Infrastructure → Security/Governance (cross-cutting)
+4. **Failure Path**: Systems fail in production. Designing only the happy path means unhandled failures become outages. Architects plan for degradation, fallback, and recovery.
+5. **Loose Coupling**: Components interact through well-defined interfaces with minimal dependencies. For models, this means using a Model Gateway abstraction so you can switch providers without rewriting the application.
+
+## 💬 Discussion Prompts (with guidance)
+
+- **If you had to build an AI system today, which layer of the stack would you understand least?** There's no wrong answer — identify your gap and pick one resource from `docs/further-reading.md` to close it.
+- **When is it appropriate to skip the Model Gateway?** Only for single-provider, single-model prototypes with no cost sensitivity. Production systems almost always benefit from provider abstraction.
+
+## ⏰ Time-Boxed Milestones (60-90 minutes total)
+
+| Time | Activity |
+|------|----------|
+| 0-10 min | Read Day Overview and Learning Objectives |
+| 10-30 min | Read sections 1-5 (Architect mindset, 5 questions, Stack, Traditional vs AI, Vocabulary) |
+| 30-40 min | Complete Knowledge Check (self-assess) |
+| 40-60 min | Read sections 6-7 (Failure domains, Loose coupling) |
+| 60-75 min | Review Key Takeaways |
+| 75-90 min | Move to `exercise.md` and start Artifact 0 (run sample app) |
 
 > **Next**: See Day 02 (`02-ai-ml/`) to understand AI/ML fundamentals that influence architecture decisions.

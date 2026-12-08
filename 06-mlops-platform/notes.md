@@ -1,5 +1,28 @@
 # Day 06 — MLOps & AI Platform Engineering
 
+## 📚 Day Overview
+
+| Attribute | Value |
+|-----------|-------|
+| **Estimated Time** | 60-90 minutes |
+| **Prerequisites** | Day 05 completed (data architecture, chunking, vector retrieval, permissions) |
+| **Learning Objectives** | By the end of today, you will be able to: <br>1. Distinguish MLOps vs LLMOps vs GenAIOps <br>2. Design experiment tracking, model registry, and evaluation pipelines <br>3. Implement CI/CD for AI models <br>4. Set up drift detection and monitoring <br>5. Design canary deployment strategies for models |
+
+**Knowledge Check** (5 questions):
+1. What is the difference between MLOps, LLMOps, and GenAIOps?
+2. What are the 4 quality gates for model promotion?
+3. How does a canary deployment work for ML models?
+4. What is model drift, and how do you detect it?
+5. What information should a model registry store?
+
+**Discussion Prompts**:
+- A model passes all quality gates in staging but performs poorly in production. What could be wrong?
+- How often should you retrain or fine-tune your models? What triggers retraining?
+
+**Prerequisites Check**: Day 05 concepts (data architecture, chunking, vector databases, permissions) are assumed.
+
+---
+
 > **Building on Day 05**: Yesterday we designed the data architecture that makes AI systems trustworthy — ingestion, chunking, vector databases, and governance. Today we connect all the layers we've built into an operational platform.
 
 We've now built the major layers of our AI system:
@@ -1322,3 +1345,27 @@ Now we need to answer:
 **How do all these layers become one coherent AI system architecture?**
 
 That's Day 07 → AI System Architecture.
+
+## ✅ Knowledge Check Answers
+
+1. **MLOps vs LLMOps vs GenAIOps**: MLOps = traditional ML lifecycle. LLMOps = LLM-specific (prompt management, eval). GenAIOps = generative AI ops (RAG, agents, vector DBs).
+2. **4 Quality Gates**: Quality (accuracy > 85%), Safety (toxicity < 5%), Cost (per-request < $0.01), Latency (p95 < 2s).
+3. **Canary Deployment**: Route 5% traffic to new model, monitor 60 min, increase to 25%, then 100%. Rollback if metrics degrade.
+4. **Model Drift**: Statistical change in model inputs/outputs over time. Detect by comparing production distributions to baseline.
+5. **Model Registry Stores**: Model versions, training metadata, metrics, artifacts, deployment stage, approval history.
+
+## 💬 Discussion Prompts (with guidance)
+
+- **Model passes staging, fails production**: Data distribution shift, different traffic patterns, missing monitoring, integration issues with downstream systems.
+- **Retraining frequency**: Trigger on drift detection, performance degradation, new data availability, or scheduled (monthly/quarterly).
+
+## ⏰ Time-Boxed Milestones (60-90 minutes)
+
+| Time | Activity |
+|------|----------|
+| 0-10 min | Read Day Overview and Learning Objectives |
+| 10-35 min | Read MLOps vs LLMOps vs GenAIOps, experiment tracking, model registry |
+| 35-45 min | Complete Knowledge Check (self-assess) |
+| 45-65 min | Read evaluation gates, CI/CD for AI, canary deployment, drift detection |
+| 65-75 min | Review Key Takeaways |
+| 75-90 min | Move to `exercise.md` and start MLOps platform setup |

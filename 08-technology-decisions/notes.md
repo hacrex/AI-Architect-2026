@@ -1,5 +1,28 @@
 # Day 08 — Technology Decisions, Build vs Buy & Architecture Trade-offs
 
+## 📚 Day Overview
+
+| Attribute | Value |
+|-----------|-------|
+| **Estimated Time** | 60-90 minutes |
+| **Prerequisites** | Day 07 completed (AI system architecture, complete system design) |
+| **Learning Objectives** | By the end of today, you will be able to: <br>1. Apply a decision framework for technology selection <br>2. Conduct build vs buy analysis with hidden costs <br>3. Create weighted decision matrices <br>4. Write Architecture Decision Records (ADRs) <br>5. Identify and document constraints |
+
+**Knowledge Check** (5 questions):
+1. What is the competitive advantage filter for build vs buy?
+2. What are 3 hidden costs of building vs buying?
+3. What criteria should be in a technology decision matrix?
+4. What should an ADR include?
+5. What are revisit conditions, and why do they matter?
+
+**Discussion Prompts**:
+- Your company wants to build its own vector database because "it's core to our AI strategy." Is this a good decision?
+- A vendor offers a managed service at 3x the cost of self-hosting but includes 24/7 support. When do you say yes?
+
+**Prerequisites Check**: Day 07 concepts (complete system architecture, component diagrams, ADRs) are assumed.
+
+---
+
 > **Building on Day 07**: We designed the complete AI system with all layers connected. Today, the question changes from "How can we build this system?" to "What should we actually build, buy, adopt, or avoid?"
 
 We've reached the second half of the journey.
@@ -849,3 +872,28 @@ The next days will cover:
 - Day 10 → AI Observability
 - Day 11 → Security & Governance
 - Day 12 → Business Alignment & Portfolio
+
+## ✅ Knowledge Check Answers
+
+1. **Competitive Advantage Filter**: Build if it's core to your differentiator and no good vendor exists. Buy if it's commodity.
+2. **Hidden Costs of Building**: Engineering salaries, infrastructure, maintenance, security patches, documentation, training, opportunity cost.
+3. **Decision Matrix Criteria**: Cost, performance, time to market, maintenance, scalability, security, vendor lock-in, team expertise.
+4. **ADR Contents**: Context, decision, options considered, consequences, rationale, revisit conditions.
+5. **Revisit Conditions**: Triggers that make you re-evaluate (cost threshold, scale milestone, vendor change, new technology).
+
+## 💬 Discussion Prompts (with guidance)
+
+- **Build vector database as differentiator**: Probably not — vector DBs are commodity. Build the application on top, not the infrastructure.
+- **Managed service 3x cost but 24/7 support**: Yes if you don't have in-house expertise, if downtime costs > support cost, or if it's not your core competency.
+
+## ⏰ Time-Boxed Milestones (60-90 minutes)
+
+| Time | Activity |
+|------|----------|
+| 0-10 min | Read Day Overview and Learning Objectives |
+| 10-35 min | Read decision framework, build vs buy, hidden costs |
+| 35-45 min | Complete Knowledge Check (self-assess) |
+| 45-65 min | Read decision matrices, ADRs, constraints, revisit conditions |
+| 65-75 min | Review Key Takeaways |
+| 75-90 min | Move to `exercise.md` and start decision matrix |
+

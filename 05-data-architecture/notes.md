@@ -1,5 +1,28 @@
 # Day 05 — Data Architecture for AI
 
+## 📚 Day Overview
+
+| Attribute | Value |
+|-----------|-------|
+| **Estimated Time** | 60-90 minutes |
+| **Prerequisites** | Day 04 completed (AI infrastructure, GPUs, inference serving, Kubernetes) |
+| **Learning Objectives** | By the end of today, you will be able to: <br>1. Compare fixed, semantic, and structure-aware chunking strategies <br>2. Design a permission-aware vector retrieval system <br>3. Choose a vector database (Qdrant, Chroma, pgvector, Weaviate, Milvus) <br>4. Implement hybrid search (keyword + vector) <br>5. Design document lifecycle (ingest, update, delete) |
+
+**Knowledge Check** (5 questions):
+1. What is chunking, and why does it matter for RAG?
+2. What is the difference between fixed, semantic, and structure-aware chunking?
+3. How does authorization-aware retrieval work in a vector database?
+4. What is hybrid search, and when is it better than vector-only search?
+5. What is reranking, and where does it fit in the retrieval pipeline?
+
+**Discussion Prompts**:
+- You have 10,000 PDFs with varying formats. How do you chunk them consistently?
+- A user in HR queries "salary information" but should only see their own department's data. How do you enforce this at the vector DB level?
+
+**Prerequisites Check**: Day 04 concepts (infrastructure, GPU, inference, Kubernetes) are assumed.
+
+---
+
 > **Building on Day 04**: Yesterday we built the infrastructure layer for our AI platform — GPUs, Kubernetes, inference serving, and deployment patterns. Today we move to one of the most important layers underneath it: Data.
 
 AI systems are often described as model-centric systems. In production, they are usually data-centric systems with models in the middle. A powerful model with poor, stale, inaccessible, or incorrectly governed data can still produce a poor system.
@@ -729,5 +752,29 @@ Answer: Why did you choose this data architecture for the AI Knowledge Assistant
 │                                                                 │
 └─────────────────────────────────────────────────────────────────┘
 ```
+
+## ✅ Knowledge Check Answers
+
+1. **Chunking**: Splitting documents into smaller pieces for embedding and vector storage. Affects retrieval quality — too small loses context, too large dilutes relevance.
+2. **Fixed vs Semantic vs Structure**: Fixed = character-based with overlap. Semantic = paragraph/sentence boundaries. Structure-aware = headings/sections (markdown/HTML).
+3. **Authorization-aware retrieval**: Store department/classification as metadata on vectors. At query time, filter by user's permitted departments.
+4. **Hybrid Search**: Combines keyword (BM25) and vector search. Better because keyword finds exact terms, vector finds semantic similarity.
+5. **Reranking**: Re-ordering top-k results by a more accurate model (cross-encoder) before passing to LLM. Fits between retrieval and generation.
+
+## 💬 Discussion Prompts (with guidance)
+
+- **10,000 PDFs with varying formats**: Use structure-aware chunking for documents with headings, fixed chunking for unstructured text, semantic for narrative content. Build a pipeline that detects format and applies the right strategy.
+- **HR query for salary, department-only access**: Store `department` as metadata on each vector. At query time, add filter `{"department": {"$in": user.departments}}` to the vector search.
+
+## ⏰ Time-Boxed Milestones (60-90 minutes)
+
+| Time | Activity |
+|------|----------|
+| 0-10 min | Read Day Overview and Learning Objectives |
+| 10-35 min | Read chunking strategies, vector databases, embedding models |
+| 35-45 min | Complete Knowledge Check (self-assess) |
+| 45-65 min | Read permission-aware retrieval, hybrid search, reranking, document lifecycle |
+| 65-75 min | Review Key Takeaways |
+| 75-90 min | Move to `exercise.md` and start RAG pipeline setup |
 
 > **Next**: See Day 06 (`06-mlops-platform/`) to understand MLOps and AI Platform Engineering.

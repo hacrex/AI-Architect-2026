@@ -1,5 +1,28 @@
 # Day 07 — AI System Architecture
 
+## 📚 Day Overview
+
+| Attribute | Value |
+|-----------|-------|
+| **Estimated Time** | 60-90 minutes |
+| **Prerequisites** | Day 06 completed (MLOps platform, CI/CD, evaluation, monitoring) |
+| **Learning Objectives** | By the end of today, you will be able to: <br>1. Design a complete end-to-end AI system architecture <br>2. Draw component diagrams with API contracts <br>3. Design event-driven AI workflows <br>4. Identify failure domains and design degradation strategies <br>5. Write Architecture Decision Records (ADRs) |
+
+**Knowledge Check** (5 questions):
+1. What are the layers of a complete AI system architecture?
+2. What is an AI Gateway, and what does it do?
+3. How does event-driven AI differ from request-response AI?
+4. What is a failure domain, and how do you design for it?
+5. What should an ADR include?
+
+**Discussion Prompts**:
+- Your system has 8 components. If any 2 fail simultaneously, the system is down. How do you redesign for higher availability?
+- When should an agent workflow be event-driven vs. synchronous?
+
+**Prerequisites Check**: Day 06 concepts (MLOps, model registry, evaluation, CI/CD, monitoring) are assumed.
+
+---
+
 > **Building on Day 06**: Yesterday we connected the layers into an operational platform — model registry, evaluation, CI/CD, and monitoring. Today we design the complete AI system where every layer works together as one coherent architecture.
 
 We've spent six days learning components.
@@ -1151,3 +1174,28 @@ and start asking:
 > "Which technology should we choose, and why?"
 
 That's Day 08 → Technology Decisions, Build vs Buy & Architecture Trade-offs.
+
+## ✅ Knowledge Check Answers
+
+1. **AI System Layers**: Client → API Gateway → AI Gateway → AI App (RAG, Agents, Context) → Model Layer → Data Layer → Platform → Infrastructure → Security/Observability (cross-cutting).
+2. **AI Gateway**: Routes requests to RAG, agents, or models. Handles rate limiting, security context, model selection, caching, fallback.
+3. **Event-driven vs Request-response**: Event-driven = async, triggers on events (document uploaded → ingest → embed). Request-response = synchronous query → answer.
+4. **Failure Domain**: Boundary where a failure is contained. Design by isolating components, using circuit breakers, fallbacks, and graceful degradation.
+5. **ADR Contents**: Title, status, date, decision makers, context, decision, options considered, consequences, rationale, related ADRs.
+
+## 💬 Discussion Prompts (with guidance)
+
+- **8 components, any 2 fail = system down**: Redundant critical components, circuit breakers, bulkheads, graceful degradation, multi-region deployment.
+- **Event-driven vs synchronous agents**: Event-driven for long-running, multi-step workflows. Synchronous for quick, user-facing queries.
+
+## ⏰ Time-Boxed Milestones (60-90 minutes)
+
+| Time | Activity |
+|------|----------|
+| 0-10 min | Read Day Overview and Learning Objectives |
+| 10-35 min | Read complete system architecture, AI Gateway, component diagrams |
+| 35-45 min | Complete Knowledge Check (self-assess) |
+| 45-65 min | Read event-driven AI, failure domains, ADRs |
+| 65-75 min | Review Key Takeaways |
+| 75-90 min | Move to `exercise.md` and start full system design |
+

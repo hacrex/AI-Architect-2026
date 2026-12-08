@@ -1,5 +1,28 @@
 # Day 04 — AI Infrastructure
 
+## 📚 Day Overview
+
+| Attribute | Value |
+|-----------|-------|
+| **Estimated Time** | 60-90 minutes |
+| **Prerequisites** | Day 03 completed (LLM engineering, RAG, agents, tool use) |
+| **Learning Objectives** | By the end of today, you will be able to: <br>1. Compare CPU vs GPU for inference workloads <br>2. Explain quantization and its trade-offs <br>3. Describe vLLM, continuous batching, and iteration-level scheduling <br>4. Design Kubernetes deployments for GPU workloads <br>5. Configure autoscaling and scale-to-zero for inference |
+
+**Knowledge Check** (5 questions):
+1. When is CPU sufficient for inference vs. when do you need GPU?
+2. What is quantization, and what do you trade for it?
+3. What is continuous batching, and how does it improve throughput?
+4. What Kubernetes resources are needed for GPU workloads?
+5. How does scale-to-zero work for inference endpoints?
+
+**Discussion Prompts**:
+- You need to serve a 70B parameter model. Single GPU or multi-GPU? What are the implications?
+- Your inference traffic is 90% at night and 10% during the day. How do you optimize costs?
+
+**Prerequisites Check**: Day 03 concepts (LLM engineering patterns, RAG, agents, model routing) are assumed.
+
+---
+
 > **Building on Day 03**: Yesterday we learned LLM engineering patterns — RAG, agents, tool use, and model routing. Today we go one layer deeper into the infrastructure that makes those patterns production-ready.
 
 An AI Architect doesn't just design applications. An AI Architect understands the infrastructure that runs those applications reliably at scale.
@@ -776,5 +799,29 @@ You're no longer designing an AI application. You're designing the platform that
 │                                                                 │
 └─────────────────────────────────────────────────────────────────┘
 ```
+
+## ✅ Knowledge Check Answers
+
+1. **CPU vs GPU**: CPU for small models, low throughput, cost-sensitive, dev/testing. GPU for large models, high throughput, low latency, production.
+2. **Quantization**: Reducing model weight precision (e.g., 16-bit → 4-bit). Trade: small accuracy loss for large memory savings and faster inference.
+3. **Continuous Batching**: New requests join a batch as soon as existing ones complete, rather than waiting for the whole batch. Improves throughput and reduces tail latency.
+4. **Kubernetes GPU Resources**: `nvidia.com/gpu: 1` resource requests/limits, node selector or tolerations for GPU nodes, appropriate memory/CPU requests.
+5. **Scale-to-Zero**: Scale down to zero instances when no traffic, scale up on demand. Saves cost for sporadic workloads.
+
+## 💬 Discussion Prompts (with guidance)
+
+- **70B model on single vs multi-GPU**: Single GPU (80GB) can't fit 70B at full precision. Need 2+ GPUs with tensor parallelism, or quantization to fit on fewer GPUs.
+- **90% night traffic**: Use scheduled scaling (more replicas at night), spot instances, semantic caching for repetitive queries.
+
+## ⏰ Time-Boxed Milestones (60-90 minutes)
+
+| Time | Activity |
+|------|----------|
+| 0-10 min | Read Day Overview and Learning Objectives |
+| 10-35 min | Read CPU vs GPU, quantization, vLLM, continuous batching |
+| 35-45 min | Complete Knowledge Check (self-assess) |
+| 45-65 min | Read Kubernetes GPU deployments, autoscaling, scale-to-zero |
+| 65-75 min | Review Key Takeaways |
+| 75-90 min | Move to `exercise.md` and start inference server setup |
 
 > **Next**: See Day 05 (`05-data-architecture/`) to understand data architecture for AI systems.
