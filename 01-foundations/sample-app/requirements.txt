@@ -5,3 +5,6 @@ openai==1.50.0
 chromadb==0.5.0
 python-dotenv==1.0.1
 httpx==0.27.0
+
+# Shared components (installed in editable mode from repo root)
+-e ../../../common

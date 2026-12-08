@@ -39,7 +39,7 @@ orchestrator.agents["billing"].register_tool("lookup_order", lookup_orders.execu
 orchestrator.agents["tech"].register_tool("search_code", code_search.execute)
 
 
-@app.get("/health")
+@app.get("/health", response_model=dict)
 async def health_check():
     """Health check with agent status."""
     return {

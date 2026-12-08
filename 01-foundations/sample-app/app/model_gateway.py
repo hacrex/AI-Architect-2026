@@ -151,9 +151,19 @@ Answer based on the context above:"""
                 yield chunk.choices[0].delta.content
 
     def health_check(self) -> dict:
+        """Check health of model gateway and provider clients."""
+        primary_ok = self.primary_client is not None and bool(self.primary_client.api_key)
+        fallback_ok = self.fallback_client is not None and bool(self.fallback_client.api_key)
+
+        status = "healthy" if (primary_ok and fallback_ok) else "degraded"
+
         return {
-            "status": "healthy",
+            "status": status,
             "token_usage": self.token_usage,
             "primary_model": self.default_model,
             "fallback_model": self.fallback_model,
+            "dependencies": {
+                "primary_client": "ok" if primary_ok else "missing",
+                "fallback_client": "ok" if fallback_ok else "missing",
+            },
         }

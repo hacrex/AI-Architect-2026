@@ -54,7 +54,7 @@ def root():
     return {"status": "running", "service": "security-governance-demo"}
 
 
-@app.get("/health")
+@app.get("/health", response_model=dict)
 def health(pipeline=Depends(get_pipeline)):
     return {"status": "healthy", "controls": len(pipeline.get_system_status())}
 

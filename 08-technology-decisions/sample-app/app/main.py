@@ -33,7 +33,7 @@ constraint_manager = ConstraintManager()
 pipeline = DecisionPipeline()
 
 
-@app.get("/health")
+@app.get("/health", response_model=dict)
 def health():
     return {
         "status": "healthy",

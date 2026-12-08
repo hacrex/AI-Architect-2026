@@ -71,7 +71,7 @@ def _seed_fallback_routes():
 _seed_fallback_routes()
 
 
-@app.get("/health")
+@app.get("/health", response_model=dict)
 def health():
     return {
         "status": "healthy",

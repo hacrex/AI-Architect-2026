@@ -41,7 +41,7 @@ drift_detector = DriftDetector()
 drift_detector.seed_baselines()
 
 
-@app.get("/health")
+@app.get("/health", response_model=dict)
 def health():
     return {
         "status": "healthy",

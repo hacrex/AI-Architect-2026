@@ -1,0 +1,17 @@
+[project]
+name = "ai-arch-common"
+version = "2026.1.0"
+description = "Shared components for AI Architect 2026 sample apps"
+requires-python = ">=3.10"
+
+dependencies = [
+    "pydantic-settings>=2.2.0",
+    "openai>=1.50.0",
+]
+
+[build-system]
+requires = ["setuptools>=68.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+include = ["common*"]

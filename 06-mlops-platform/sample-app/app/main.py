@@ -34,7 +34,7 @@ deployer = DeploymentEngine()
 monitor = Monitor()
 
 
-@app.get("/health")
+@app.get("/health", response_model=dict)
 def health():
     return {"status": "healthy", "timestamp": datetime.utcnow().isoformat()}
 

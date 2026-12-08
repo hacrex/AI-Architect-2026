@@ -37,7 +37,7 @@ app.add_middleware(
 )
 
 
-@app.get("/health")
+@app.get("/health", response_model=dict)
 async def health_check():
     """Health check with model status."""
     return {

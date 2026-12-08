@@ -35,7 +35,7 @@ def root():
     return {"status": "running", "service": "ai-business-architecture"}
 
 
-@app.get("/health")
+@app.get("/health", response_model=dict)
 def health():
     return {"status": "healthy"}
 
