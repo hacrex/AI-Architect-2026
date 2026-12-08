@@ -1,0 +1,63 @@
+flowchart TD
+    %% Ingestion Flow
+    subgraph Ingestion [Document Ingestion Flow]
+        Source[Source Documents]
+        Chunker[Chunking]
+        Embedding[Embedding Generation]
+        VectorStore[Vector Store Upsert]
+        Metadata[Metadata Store]
+    end
+
+    %% Query Flow
+    subgraph Query [Query Flow]
+        UserQ[User Query]
+        Auth[AuthN/AuthZ Check]
+        Retrieval[Vector Retrieval]
+        Rerank[Reranking]
+        Context[Context Assembly]
+        LLM[LLM Generation]
+        Response[Response + Citations]
+    end
+
+    %% Agent Flow
+    subgraph Agent [Agent Flow - Complex Queries]
+        Classify[Intent Classification]
+        Orchestrator[Orchestrator]
+        Tool1[Tool: Search Docs]
+        Tool2[Tool: Lookup Orders]
+        Tool3[Tool: Code Search]
+        Synthesize[Synthesize Answer]
+    end
+
+    %% Connections - Ingestion
+    Source --> Chunker
+    Chunker --> Embedding
+    Embedding --> VectorStore
+    Embedding --> Metadata
+
+    %% Connections - Query
+    UserQ --> Auth
+    Auth --> Retrieval
+    Retrieval --> Rerank
+    Rerank --> Context
+    Context --> LLM
+    LLM --> Response
+
+    %% Connections - Agent
+    UserQ --> Classify
+    Classify --> Orchestrator
+    Orchestrator --> Tool1
+    Orchestrator --> Tool2
+    Orchestrator --> Tool3
+    Tool1 --> Synthesize
+    Tool2 --> Synthesize
+    Tool3 --> Synthesize
+    Synthesize --> Response
+
+    %% Cross-flow
+    Retrieval -.->|Permissions| Auth
+    Context -.->|Guardrails| LLM
+
+    style Ingestion fill:#e1f5e1,stroke:#333
+    style Query fill:#fff4e1,stroke:#333
+    style Agent fill:#e1e1ff,stroke:#333

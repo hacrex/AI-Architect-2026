@@ -1,6 +1,7 @@
 """FastAPI application for the MLOps platform."""
 from datetime import datetime
 from fastapi import FastAPI, HTTPException
+from fastapi.middleware.cors import CORSMiddleware
 from app.models import (
     ExperimentCreate, ModelRegister, ModelPromote, ModelRollback,
     EvaluationRun, DeploymentRequest, CanaryRequest
@@ -10,11 +11,20 @@ from app.registry import ModelRegistry
 from app.evaluation import EvaluationPipeline
 from app.deployment import DeploymentEngine
 from app.monitoring import Monitor
+from config import settings
 
 app = FastAPI(
     title="MLOps Platform API",
     description="AI Platform for model lifecycle management",
     version="0.1.0"
+)
+
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=[settings.CORS_ALLOWED_ORIGINS] if isinstance(settings.CORS_ALLOWED_ORIGINS, str) else settings.CORS_ALLOWED_ORIGINS,
+    allow_credentials=False,
+    allow_methods=["GET", "POST", "PUT", "DELETE", "OPTIONS"],
+    allow_headers=["Content-Type", "Authorization"],
 )
 
 tracker = ExperimentTracker()

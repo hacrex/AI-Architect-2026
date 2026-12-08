@@ -27,3 +27,6 @@ MONTHLY_BUDGET_LIMIT_USD = float(os.getenv("MONTHLY_BUDGET_LIMIT_USD", "15000.0"
 
 # Latency
 LATENCY_P95_TARGET_MS = float(os.getenv("LATENCY_P95_TARGET_MS", "200.0"))
+
+# CORS
+CORS_ALLOWED_ORIGINS = os.getenv("CORS_ALLOWED_ORIGINS", "http://localhost:3000")

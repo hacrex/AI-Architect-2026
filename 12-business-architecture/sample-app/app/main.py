@@ -1,12 +1,22 @@
 """FastAPI application — AI Business Architecture Portfolio."""
 from fastapi import FastAPI, HTTPException
+from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel
 from typing import Optional
+from config import settings
 
 app = FastAPI(
     title="AI Business Architecture Portfolio",
     description="Business alignment, cost modeling, and architecture decision management",
     version="1.0.0"
+)
+
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=[settings.CORS_ALLOWED_ORIGINS] if isinstance(settings.CORS_ALLOWED_ORIGINS, str) else settings.CORS_ALLOWED_ORIGINS,
+    allow_credentials=False,
+    allow_methods=["GET", "POST", "PUT", "DELETE", "OPTIONS"],
+    allow_headers=["Content-Type", "Authorization"],
 )
 
 orchestrator = None

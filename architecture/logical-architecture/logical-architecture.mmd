@@ -1,0 +1,51 @@
+graph TB
+    %% Layers
+    subgraph Client_Layer [Client Layer]
+        Web[Web App]
+        Mobile[Mobile App]
+        CLI[CLI / API Clients]
+    end
+
+    subgraph API_Layer [API Layer]
+        APIGW[API Gateway - nginx]
+        FastAPI[FastAPI Application]
+    end
+
+    subgraph AI_Layer [AI Layer]
+        AIGW[AI Gateway]
+        RAG[RAG Pipeline]
+        AgentSys[Agent System]
+        ModelGW[Model Gateway]
+    end
+
+    subgraph Model_Layer [Model Layer]
+        OpenAI[OpenAI GPT-4o]
+        Anthropic[Anthropic Claude]
+        SelfHosted[Self-hosted Llama via vLLM]
+    end
+
+    subgraph Data_Layer [Data Layer]
+        VectorDB[(Vector DB - Qdrant)]
+        Postgres[(PostgreSQL)]
+        Redis[(Redis - Cache)]
+        S3[(S3 - Object Storage)]
+    end
+
+    %% Connections
+    Client_Layer --> API_Layer
+    API_Layer --> AI_Layer
+    AI_Layer --> Model_Layer
+    AI_Layer --> Data_Layer
+
+    RAG -->|Vector Search| VectorDB
+    RAG -->|Metadata| Postgres
+    AIGW -->|Semantic Cache| Redis
+    ModelGW -->|Inference| OpenAI
+    ModelGW -->|Inference| Anthropic
+    ModelGW -->|Inference| SelfHosted
+
+    style Client_Layer fill:#e1f5e1,stroke:#333
+    style API_Layer fill:#fff4e1,stroke:#333
+    style AI_Layer fill:#e1e1ff,stroke:#333
+    style Model_Layer fill:#f4e1f4,stroke:#333
+    style Data_Layer fill:#e1ffff,stroke:#333

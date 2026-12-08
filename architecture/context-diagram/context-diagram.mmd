@@ -1,0 +1,50 @@
+%%{init: {'theme': 'base', 'themeVariables': { 'primaryColor': '#ff0000', 'edgeLabelBackground':'#ffff00' }}}%%
+
+graph TB
+    %% Actors
+    Employee((Employee))
+    HR((HR))
+    ITAdmin((IT Admin))
+    Security((Security Team))
+
+    %% External Systems
+    SSO[SSO / Okta / Azure AD]
+    LLM_APIs[(LLM Provider APIs)]
+    VectorDB[(Vector Database)]
+    Monitoring[Monitoring / Alerting]
+    S3[Document Store / S3]
+
+    %% System Boundary
+    subgraph AI_Knowledge_Assistant [AI Knowledge Assistant]
+        APIGW[API Gateway]
+        AIGW[AI Gateway]
+        RAG[RAG Pipeline]
+        Agents[Agent System]
+        ModelGW[Model Gateway]
+        Obs[Observability]
+    end
+
+    %% Relationships
+    Employee -->|HTTPS/JWT| APIGW
+    HR -->|HTTPS/JWT| APIGW
+    ITAdmin -->|HTTPS/JWT| APIGW
+    Security -->|Audit Logs| Obs
+
+    APIGW -->|Rate Limit| AIGW
+    AIGW -->|Route| RAG
+    AIGW -->|Route| Agents
+    AIGW -->|Provider Abstraction| ModelGW
+
+    RAG -->|Embedding Query| VectorDB
+    RAG -->|Store Documents| S3
+    ModelGW -->|Inference| LLM_APIs
+    ModelGW -->|Cache| Redis[(Semantic Cache / Redis)]
+
+    APIGW -->|AuthN/AuthZ| SSO
+    Obs -->|Metrics/Traces| Monitoring
+
+    style AI_Knowledge_Assistant fill:#f9f,stroke:#333,stroke-width:2px
+    style Employee fill:#e1f5e1,stroke:#333
+    style HR fill:#e1f5e1,stroke:#333
+    style ITAdmin fill:#e1f5e1,stroke:#333
+    style Security fill:#e1f5e1,stroke:#333

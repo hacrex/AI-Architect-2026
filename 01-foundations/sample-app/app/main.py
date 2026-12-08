@@ -1,7 +1,6 @@
-from fastapi import FastAPI, HTTPException, Depends, Request
+from fastapi import FastAPI, HTTPException, Depends, Request, APIRouter
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import StreamingResponse
-from pydantic import BaseModel
 from typing import Optional, List
 import time
 import logging
@@ -11,6 +10,7 @@ from app.rag import RAGPipeline
 from app.model_gateway import ModelGateway
 from app.auth import get_current_user, User
 from app.observability import MetricsCollector
+from config.settings import settings
 
 logging.basicConfig(level=logging.INFO)
 logger = logging.getLogger(__name__)
@@ -19,18 +19,30 @@ app = FastAPI(
     title="AI Knowledge Assistant",
     description="Enterprise RAG-based knowledge assistant - Day 01 Sample",
     version="0.1.0",
+    openapi_url="/api/v1/openapi.json",
+    docs_url="/api/v1/docs",
+    redoc_url="/api/v1/redoc",
 )
 
+# API v1 router for versioned endpoints
+api_v1 = APIRouter(prefix="/api/v1")
+
+# Secure CORS: restrict origins from settings
+cors_origins = settings.cors_origins or ["http://localhost:3000"]
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["*"],
-    allow_credentials=True,
-    allow_methods=["*"],
-    allow_headers=["*"],
+    allow_origins=cors_origins,
+    allow_credentials=False,
+    allow_methods=["GET", "POST", "PUT", "DELETE", "OPTIONS"],
+    allow_headers=["Content-Type", "Authorization"],
 )
 
 rag_pipeline = RAGPipeline()
-model_gateway = ModelGateway()
+model_gateway = ModelGateway(
+    api_key=settings.openai_api_key,
+    default_model=settings.default_model,
+    fallback_model=settings.fallback_model,
+)
 metrics = MetricsCollector()
 
 
@@ -44,7 +56,7 @@ async def add_process_time_header(request: Request, call_next):
     return response
 
 
-@app.get("/health", response_model=HealthResponse)
+@app.get("/health", response_model=HealthResponse, tags=["health"])
 async def health_check():
     return HealthResponse(
         status="healthy",
@@ -56,7 +68,7 @@ async def health_check():
     )
 
 
-@app.post("/query", response_model=QueryResponse)
+@app.post("/query", response_model=QueryResponse, tags=["query"])
 async def query_knowledge_base(
     request: QueryRequest,
     user: User = Depends(get_current_user),
@@ -90,11 +102,11 @@ async def query_knowledge_base(
 
     except Exception as e:
         metrics.record_failed_query()
-        logger.error(f"Query failed: {e}")
-        raise HTTPException(status_code=500, detail=str(e))
+        logger.error("Query failed", exc_info=True)
+        raise HTTPException(status_code=500, detail="Internal server error")
 
 
-@app.post("/query/stream")
+@app.post("/query/stream", tags=["query"])
 async def query_knowledge_base_stream(
     request: QueryRequest,
     user: User = Depends(get_current_user),
@@ -118,7 +130,7 @@ async def query_knowledge_base_stream(
     return StreamingResponse(generate_stream(), media_type="text/event-stream")
 
 
-@app.post("/ingest")
+@app.post("/ingest", tags=["ingest"])
 async def ingest_document(
     content: str,
     metadata: dict,
@@ -131,7 +143,7 @@ async def ingest_document(
     return {"document_id": doc_id, "status": "ingested"}
 
 
-@app.get("/metrics")
+@app.get("/metrics", tags=["observability"])
 async def get_metrics(user: User = Depends(get_current_user)):
     if not user.is_admin:
         raise HTTPException(status_code=403, detail="Admin access required")

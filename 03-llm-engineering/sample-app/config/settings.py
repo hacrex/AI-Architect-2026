@@ -40,6 +40,9 @@ class Settings(BaseSettings):
     max_agents_per_query: int = 3
     enable_handoffs: bool = True
 
+    # CORS
+    cors_allowed_origins: str = "http://localhost:3000"
+
     class Config:
         env_file = "config/.env"
         env_file_encoding = "utf-8"

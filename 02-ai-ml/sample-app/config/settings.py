@@ -28,6 +28,9 @@ class Settings:
     simple_threshold: int = int(os.getenv("SIMPLEX_THRESHOLD", "50"))
     complex_threshold: int = int(os.getenv("COMPLEX_THRESHOLD", "200"))
 
+    # CORS
+    cors_allowed_origins: str = os.getenv("CORS_ALLOWED_ORIGINS", "http://localhost:3000")
+
     # Model characteristics
     model_info = {
         "gpt-3.5-turbo": {

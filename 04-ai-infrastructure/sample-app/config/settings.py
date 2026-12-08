@@ -32,6 +32,9 @@ class Settings(BaseSettings):
     gpu_memory_fraction: float = 0.8
     gpu_device_id: int = 0
 
+    # CORS
+    cors_allowed_origins: str = "http://localhost:3000"
+
     class Config:
         env_file = "config/.env"
         env_file_encoding = "utf-8"

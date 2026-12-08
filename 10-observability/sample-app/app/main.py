@@ -1,6 +1,7 @@
 """FastAPI application for AI Observability."""
 from datetime import datetime
 from fastapi import FastAPI, HTTPException
+from fastapi.middleware.cors import CORSMiddleware
 from typing import Optional
 from app.metrics import MetricsCollector
 from app.logger import StructuredLogger
@@ -18,6 +19,14 @@ app = FastAPI(
     title="AI Observability API",
     description="Full-stack observability for AI systems — metrics, traces, logs, LLM, RAG, agents, SLOs, alerts, drift",
     version="0.1.0"
+)
+
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=[settings.CORS_ALLOWED_ORIGINS] if isinstance(settings.CORS_ALLOWED_ORIGINS, str) else settings.CORS_ALLOWED_ORIGINS,
+    allow_credentials=False,
+    allow_methods=["GET", "POST", "PUT", "DELETE", "OPTIONS"],
+    allow_headers=["Content-Type", "Authorization"],
 )
 
 metrics = MetricsCollector()

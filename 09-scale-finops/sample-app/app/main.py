@@ -1,6 +1,7 @@
 """FastAPI application for Scale, Reliability & AI FinOps."""
 from datetime import datetime
 from fastapi import FastAPI, HTTPException
+from fastapi.middleware.cors import CORSMiddleware
 from typing import Optional
 from app.models import ModelProvider, FallbackRoute, CircuitState
 from app.semantic_cache import SemanticCache
@@ -15,6 +16,14 @@ app = FastAPI(
     title="Scale, Reliability & AI FinOps API",
     description="Scaling, reliability patterns, and cost optimization for AI systems",
     version="0.1.0"
+)
+
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=[settings.CORS_ALLOWED_ORIGINS] if isinstance(settings.CORS_ALLOWED_ORIGINS, str) else settings.CORS_ALLOWED_ORIGINS,
+    allow_credentials=False,
+    allow_methods=["GET", "POST", "PUT", "DELETE", "OPTIONS"],
+    allow_headers=["Content-Type", "Authorization"],
 )
 
 cache = SemanticCache(

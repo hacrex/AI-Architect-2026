@@ -3,6 +3,7 @@ import uuid
 import time
 from datetime import datetime
 from fastapi import FastAPI, HTTPException, Header, Depends
+from fastapi.middleware.cors import CORSMiddleware
 from typing import Optional
 from app.models import AIRequest, AIResponse, RequestStatus
 from app.gateway import AIGateway
@@ -12,11 +13,20 @@ from app.model_router import ModelRouter
 from app.context import ContextAssembler
 from app.observability import ObservabilityService
 from app.security import SecurityService
+from config import settings
 
 app = FastAPI(
     title="AI System Architecture API",
     description="Complete AI system with gateway, RAG, agents, model routing, and observability",
     version="0.1.0"
+)
+
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=[settings.CORS_ALLOWED_ORIGINS] if isinstance(settings.CORS_ALLOWED_ORIGINS, str) else settings.CORS_ALLOWED_ORIGINS,
+    allow_credentials=False,
+    allow_methods=["GET", "POST", "PUT", "DELETE", "OPTIONS"],
+    allow_headers=["Content-Type", "Authorization"],
 )
 
 gateway = AIGateway()

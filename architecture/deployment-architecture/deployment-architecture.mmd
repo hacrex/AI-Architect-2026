@@ -1,0 +1,59 @@
+graph TB
+    %% External
+    User((User))
+    Internet[Internet]
+    WAF[WAF - AWS WAF]
+    CloudFront[CloudFront CDN]
+    ALB[Application Load Balancer]
+
+    subgraph EKS_Cluster [EKS Cluster]
+        subgraph Ingress [Ingress]
+            NginxIngress[Nginx Ingress Controller]
+        end
+
+        subgraph AI_Services [AI Services - Deployment]
+            APIGW_Pod[API Gateway Pod]
+            AIGW_Pod[AI Gateway Pod]
+            RAG_Pod[RAG Pipeline Pod]
+            Agent_Pod[Agent System Pod]
+            ModelGW_Pod[Model Gateway Pod]
+        end
+
+        subgraph Data_Services [Data Services - StatefulSet]
+            Qdrant_Pod[Qdrant Vector DB Pod]
+            Redis_Pod[Redis Cache Pod]
+            Postgres_Pod[PostgreSQL Pod (RDS)]
+        end
+
+        subgraph Monitoring [Monitoring - DaemonSet]
+            Prometheus[Prometheus]
+            Grafana[Grafana]
+            OTel[OpenTelemetry Collector]
+        end
+    end
+
+    %% GPU Node Pool
+    subgraph GPU_Nodes [GPU Node Pool - g5/p4d]
+        vLLM[vLLM Inference Serving]
+    end
+
+    %% Connections
+    User --> Internet
+    Internet --> WAF
+    WAF --> CloudFront
+    CloudFront --> ALB
+    ALB --> NginxIngress
+    NginxIngress --> APIGW_Pod
+    APIGW_Pod --> AIGW_Pod
+    AIGW_Pod --> RAG_Pod
+    AIGW_Pod --> Agent_Pod
+    AIGW_Pod --> ModelGW_Pod
+    ModelGW_Pod --> vLLM
+    RAG_Pod --> Qdrant_Pod
+    RAG_Pod --> Postgres_Pod
+    AIGW_Pod --> Redis_Pod
+    OTel --> Prometheus
+    Prometheus --> Grafana
+
+    style EKS_Cluster fill:#f9f,stroke:#333,stroke-width:2px
+    style GPU_Nodes fill:#ffcccc,stroke:#333,stroke-width:2px

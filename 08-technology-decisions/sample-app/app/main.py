@@ -2,6 +2,7 @@
 import time
 from datetime import datetime
 from fastapi import FastAPI, HTTPException
+from fastapi.middleware.cors import CORSMiddleware
 from typing import Optional
 from app.models import TechnologyCategory, DecisionCriteria, DecisionStatus
 from app.decision_engine import DecisionEngine
@@ -9,11 +10,20 @@ from app.adr_manager import ADRManager
 from app.build_buy_analyzer import BuildBuyAnalyzer
 from app.constraint_validator import ConstraintManager
 from pipelines.decision_pipeline import DecisionPipeline
+from config import settings
 
 app = FastAPI(
     title="Technology Decisions API",
     description="Decision engine for technology selection, Build vs Buy analysis, and ADR management",
     version="0.1.0"
+)
+
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=[settings.CORS_ALLOWED_ORIGINS] if isinstance(settings.CORS_ALLOWED_ORIGINS, str) else settings.CORS_ALLOWED_ORIGINS,
+    allow_credentials=False,
+    allow_methods=["GET", "POST", "PUT", "DELETE", "OPTIONS"],
+    allow_headers=["Content-Type", "Authorization"],
 )
 
 decision_engine = DecisionEngine()

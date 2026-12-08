@@ -43,3 +43,6 @@ GPU_MEMORY_GB = float(os.getenv("GPU_MEMORY_GB", "24.0"))
 
 # Latency
 LATENCY_P95_TARGET_MS = float(os.getenv("LATENCY_P95_TARGET_MS", "2000.0"))
+
+# CORS
+CORS_ALLOWED_ORIGINS = os.getenv("CORS_ALLOWED_ORIGINS", "http://localhost:3000")

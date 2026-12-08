@@ -1,0 +1,137 @@
+"""Async model gateway with provider fallback and cost tracking."""
+
+import logging
+from typing import AsyncGenerator, Optional
+from openai import AsyncOpenAI
+
+logger = logging.getLogger(__name__)
+
+
+class ModelGateway:
+    """Model gateway with async provider fallback and cost tracking."""
+
+    def __init__(self, api_key: str, default_model: str = "gpt-4", fallback_model: str = "gpt-3.5-turbo"):
+        self.primary_client = AsyncOpenAI(api_key=api_key)
+        self.fallback_client = AsyncOpenAI(api_key=api_key)
+        self.default_model = default_model
+        self.fallback_model = fallback_model
+        self.token_usage = {"primary": 0, "fallback": 0}
+        logger.info("Async Model Gateway initialized")
+
+    async def generate(
+        self,
+        query: str,
+        context: str,
+        model: Optional[str] = None,
+    ) -> dict:
+        model = model or self.default_model
+
+        system_prompt = """You are a helpful enterprise knowledge assistant.
+Answer questions based ONLY on the provided context.
+If the context doesn't contain the answer, say "I don't have enough information to answer this question."
+Always cite the source document when providing an answer."""
+
+        user_message = f"""Context:
+{context}
+
+Question: {query}
+
+Answer based on the context above:"""
+
+        try:
+            response = await self.primary_client.chat.completions.create(
+                model=model,
+                messages=[
+                    {"role": "system", "content": system_prompt},
+                    {"role": "user", "content": user_message},
+                ],
+                max_tokens=2000,
+                temperature=0.1,
+            )
+
+            self.token_usage["primary"] += response.usage.total_tokens or 0
+
+            return {
+                "content": response.choices[0].message.content or "",
+                "model_used": model,
+                "tokens_used": response.usage.total_tokens or 0,
+                "finish_reason": response.choices[0].finish_reason or "completed",
+            }
+
+        except Exception as e:
+            logger.warning(f"Primary model failed: {e}, attempting fallback")
+            return await self._fallback_generate(query, context)
+
+    async def _fallback_generate(self, query: str, context: str) -> dict:
+        model = self.fallback_model
+
+        system_prompt = """You are a helpful enterprise knowledge assistant.
+Answer questions based ONLY on the provided context.
+If the context doesn't contain the answer, say "I don't have enough information to answer this question."""
+
+        user_message = f"""Context:
+{context}
+
+Question: {query}
+
+Answer based on the context above:"""
+
+        response = await self.fallback_client.chat.completions.create(
+            model=model,
+            messages=[
+                {"role": "system", "content": system_prompt},
+                {"role": "user", "content": user_message},
+            ],
+            max_tokens=2000,
+            temperature=0.1,
+        )
+
+        self.token_usage["fallback"] += response.usage.total_tokens or 0
+
+        return {
+            "content": response.choices[0].message.content or "",
+            "model_used": model,
+            "tokens_used": response.usage.total_tokens or 0,
+            "finish_reason": response.choices[0].finish_reason or "completed",
+        }
+
+    async def generate_stream(
+        self,
+        query: str,
+        context: str,
+        model: Optional[str] = None,
+    ) -> AsyncGenerator[str, None]:
+        model = model or self.default_model
+
+        system_prompt = """You are a helpful enterprise knowledge assistant.
+Answer questions based ONLY on the provided context."""
+
+        user_message = f"""Context:
+{context}
+
+Question: {query}
+
+Answer based on the context above:"""
+
+        stream = await self.primary_client.chat.completions.create(
+            model=model,
+            messages=[
+                {"role": "system", "content": system_prompt},
+                {"role": "user", "content": user_message},
+            ],
+            max_tokens=2000,
+            temperature=0.1,
+            stream=True,
+        )
+
+        async for chunk in stream:
+            if chunk.choices[0].delta.content:
+                yield chunk.choices[0].delta.content
+
+    def health_check(self) -> dict:
+        return {
+            "status": "healthy",
+            "token_usage": self.token_usage,
+            "primary_model": self.default_model,
+            "fallback_model": self.fallback_model,
+        }

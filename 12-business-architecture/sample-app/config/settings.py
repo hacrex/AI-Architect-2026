@@ -28,3 +28,6 @@ ADR_STATUS_OPTIONS = ["proposed", "accepted", "deprecated", "superseded"]
 
 # Review
 REVIEW_TIME_LIMIT_MINUTES = int(os.getenv("REVIEW_TIME_LIMIT_MINUTES", "45"))
+
+# CORS
+CORS_ALLOWED_ORIGINS = os.getenv("CORS_ALLOWED_ORIGINS", "http://localhost:3000")

@@ -1,0 +1,61 @@
+graph TB
+    %% Security Layers
+    subgraph Perimeter [Perimeter Security]
+        WAF[WAF - DDoS, SQLi, XSS]
+        CloudFront[CloudFront - Edge Security]
+    end
+
+    subgraph AuthZ [Authentication & Authorization]
+        SSO[SSO / Identity Provider]
+        JWT[JWT Validation]
+        OPA[OPA Policy Engine]
+        RBAC[Role-Based Access Control]
+    end
+
+    subgraph AI_Security [AI Security]
+        PromptGuard[Prompt Injection Guard]
+        PII[PII Detection & Redaction]
+        OutputFilter[Output Filtering]
+        RateLimit[Rate Limiting]
+    end
+
+    subgraph Data_Security [Data Security]
+        EncryptionAtRest[Encryption at Rest]
+        EncryptionInTransit[TLS 1.2+]
+        AuthzRetrieval[Authorization-Aware Retrieval]
+        Audit[Audit Logging]
+    end
+
+    subgraph Governance [Governance & Compliance]
+        Retention[Data Retention Policies]
+        AccessControl[Access Controls]
+        Compliance[SOC 2 / EU AI Act / NIST]
+    end
+
+    %% Connections
+    Perimeter --> AuthZ
+    AuthZ --> AI_Security
+    AI_Security --> Data_Security
+    Data_Security --> Governance
+
+    WAF --> SSO
+    SSO --> JWT
+    JWT --> OPA
+    OPA --> RBAC
+    RBAC --> PromptGuard
+    PromptGuard --> PII
+    PII --> OutputFilter
+    OutputFilter --> RateLimit
+    RateLimit --> EncryptionInTransit
+    EncryptionInTransit --> EncryptionAtRest
+    EncryptionAtRest --> AuthzRetrieval
+    AuthzRetrieval --> Audit
+    Audit --> Retention
+    Retention --> AccessControl
+    AccessControl --> Compliance
+
+    style Perimeter fill:#ffcccc,stroke:#333
+    style AuthZ fill:#fff4e1,stroke:#333
+    style AI_Security fill:#e1e1ff,stroke:#333
+    style Data_Security fill:#e1ffff,stroke:#333
+    style Governance fill:#f4e1f4,stroke:#333

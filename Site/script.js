@@ -183,18 +183,30 @@ async function loadContent(card, tab) {
     return;
   }
 
-  const url = GITHUB_RAW_BASE + filePath;
+  // Try local file first (works when served from the same origin)
+  const localUrl = filePath;
+  const githubUrl = GITHUB_RAW_BASE + filePath;
+
+  async function tryFetch(url) {
+    const response = await fetch(url);
+    if (!response.ok) throw new Error(`Failed to fetch: ${response.status}`);
+    return await response.text();
+  }
 
   try {
-    const response = await fetch(url);
-    if (!response.ok) throw new Error('Failed to fetch');
-    const markdown = await response.text();
+    let markdown;
+    try {
+      markdown = await tryFetch(localUrl);
+    } catch (localErr) {
+      // Fallback to GitHub raw
+      markdown = await tryFetch(githubUrl);
+    }
     content.innerHTML = renderMarkdown(markdown);
   } catch (err) {
     content.innerHTML = `
       <div class="modal-loading">
         FAILED TO LOAD CONTENT<br><br>
-        <a href="${url}" target="_blank" style="color: var(--red);">VIEW ON GITHUB →</a>
+        <a href="${githubUrl}" target="_blank" style="color: var(--red);">VIEW ON GITHUB →</a>
       </div>
     `;
   }
