@@ -1,156 +1,77 @@
-# AI Knowledge Assistant — Sample App
+# Day 01 — Foundations for AI Architecture
 
-A working prototype of the Enterprise AI Knowledge Assistant architecture from Day 01.
+## Enterprise AI Knowledge Assistant
+
+A RAG-based knowledge assistant demonstrating AI architecture foundations: model gateway, observability, auth, and RAG pipeline.
 
 ## Architecture
 
 ```
-Employee
-    │
-    ▼
-Authentication (JWT)
-    │
-    ▼
-API Gateway (FastAPI)
-    │
-    ├──▶ /health      → Health checks
-    ├──▶ /query       → RAG query with auth
-    ├──▶ /query/stream → Streaming response
-    ├──▶ /ingest      → Document ingestion (admin)
-    └──▶ /metrics     → Observability (admin)
-    │
-    ▼
-AI Application
-    │
-    ├──▶ RAG Pipeline (ChromaDB)
-    │       ├── Query embedding
-    │       ├── Vector search
-    │       └── Context assembly
-    │
-    └──▶ Model Gateway
-            ├── Primary: GPT-4
-            └── Fallback: GPT-3.5-turbo
+Client → API Gateway → RAG Pipeline → Model Gateway → LLM Provider
+                              ↑              ↑
+                          Auth Layer   Observability
 ```
 
-## Project Structure
+## Components
 
-```
-sample-app/
-├── app/
-│   ├── main.py              # FastAPI application
-│   ├── models.py            # Pydantic models
-│   ├── rag.py               # RAG pipeline (ChromaDB)
-│   ├── model_gateway.py     # LLM provider with fallback
-│   ├── auth.py              # Authentication + authorization
-│   └── observability.py     # Metrics collection
-├── config/
-│   ├── settings.py          # Configuration management
-│   └── .env.example         # Environment variables template
-├── docs/
-│   └── sample-documents.json # Sample knowledge base
-├── data/                    # ChromaDB storage (created at runtime)
-├── requirements.txt         # Python dependencies
-├── seed.py                  # Seed database with sample docs
-└── test_app.py              # Test script
-```
+| Component | Purpose |
+|-----------|---------|
+| `app/main.py` | FastAPI application with `/health`, `/query`, `/query/stream`, `/ingest`, `/metrics` |
+| `app/rag.py` | RAG pipeline with ChromaDB vector store, retrieval, context building, ingestion |
+| `app/model_gateway.py` | Async model gateway with OpenAI provider fallback and cost tracking |
+| `app/auth.py` | Bearer token authentication with role-based permissions |
+| `app/observability.py` | Metrics collector for request latency, success/failure rates |
+| `app/models.py` | Pydantic models for request/response validation |
+| `config/settings.py` | Pydantic-settings based configuration with env var validation |
 
 ## Quick Start
 
-### 1. Install Dependencies
-
 ```bash
 cd 01-foundations/sample-app
+
+# Install dependencies
 pip install -r requirements.txt
-```
 
-### 2. Configure Environment
-
-```bash
+# Copy and configure environment
 cp config/.env.example config/.env
-# Edit config/.env with your API keys
-```
+# Edit config/.env with your OPENAI_API_KEY
 
-### 3. Seed the Knowledge Base
+# Run the app
+python app/main.py
 
-```bash
-python seed.py
-```
-
-### 4. Start the Server
-
-```bash
-uvicorn app.main:app --reload --port 8000
-```
-
-### 5. Test the API
-
-```bash
-python test_app.py
-```
-
-Or manually:
-
-```bash
-# Health check
-curl http://localhost:8000/health
-
-# Query (use your auth token)
-curl -X POST http://localhost:8000/query \
-  -H "Authorization: Bearer user-001" \
-  -H "Content-Type: application/json" \
-  -d '{"query": "What is the leave policy?"}'
+# Or with Docker
+docker-compose up -d
 ```
 
 ## API Endpoints
 
-| Endpoint | Method | Auth | Description |
-|----------|--------|------|-------------|
-| `/health` | GET | No | Health check with component status |
-| `/query` | POST | Yes | RAG query with sources |
-| `/query/stream` | POST | Yes | Streaming RAG response |
-| `/ingest` | POST | Admin | Add document to knowledge base |
-| `/metrics` | GET | Admin | Observability metrics |
+| Method | Endpoint | Description | Auth |
+|--------|----------|-------------|------|
+| GET | `/health` | Health check with component status | No |
+| POST | `/api/v1/query` | Query the knowledge base | Yes |
+| POST | `/api/v1/query/stream` | Streaming query response | Yes |
+| POST | `/api/v1/ingest` | Ingest a document (admin only) | Yes (admin) |
+| GET | `/api/v1/metrics` | Observability metrics | Yes (admin) |
 
-## Authentication
+## Testing
 
-Sample users for testing:
-
-| Token | User | Permissions | Admin |
-|-------|------|-------------|-------|
-| `user-001` | John Doe | hr, engineering, general | No |
-| `user-002` | Jane Admin | all departments | Yes |
-| `user-003` | Bob Limited | general only | No |
-
-## Architecture Patterns Demonstrated
-
-| Pattern | Implementation |
-|---------|----------------|
-| RAG | ChromaDB + query embedding |
-| Model Gateway | OpenAI with fallback |
-| Authentication | JWT bearer tokens |
-| Authorization | Role-based + document permissions |
-| Observability | Request latency, success rate, token tracking |
-| Loose Coupling | Model gateway abstracts provider |
-| Failure Handling | Fallback model on primary failure |
-
-## Sample Queries
-
-```json
-{"query": "What is the leave policy?"}
-{"query": "How do I request AWS access?"}
-{"query": "What is the security policy?"}
-{"query": "Can I work remotely?"}
-{"query": "What is the expense policy?"}
+```bash
+pytest -v
 ```
 
-## Key Concepts (Day 01)
+## Docker
 
-This sample app demonstrates:
+```bash
+docker build -t ai-knowledge-assistant -f docker/Dockerfile .
+docker-compose up -d
+```
 
-1. **API Gateway pattern** — Single entry point with rate limiting
-2. **Model Gateway** — Provider abstraction with fallback
-3. **RAG Pipeline** — Retrieval + context assembly
-4. **Role-based access** — Document-level permissions
-5. **Observability** — Metrics and health checks
-6. **Loose coupling** — Easy to swap model providers
-7. **Failure handling** — Graceful degradation
+## Kubernetes
+
+```bash
+kubectl apply -f k8s/
+```
+
+## Environment Variables
+
+See `config/.env.example` for all required and optional variables.
