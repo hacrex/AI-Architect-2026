@@ -9,7 +9,7 @@ logger = logging.getLogger(__name__)
 class MetricsCollector:
     """Simple metrics collector for observability."""
 
-    def __init__(self):
+    def __init__(self) -> None:
         self.request_count = 0
         self.successful_queries = 0
         self.failed_queries = 0
@@ -18,20 +18,20 @@ class MetricsCollector:
         self.hourly_requests: Dict[str, int] = defaultdict(int)
         self.start_time = datetime.now()
 
-    def record_request_latency(self, latency: float):
+    def record_request_latency(self, latency: float) -> None:
         self.request_count += 1
         self.latencies.append(latency)
 
         hour_key = datetime.now().strftime("%Y-%m-%d-%H")
         self.hourly_requests[hour_key] += 1
 
-    def record_successful_query(self):
+    def record_successful_query(self) -> None:
         self.successful_queries += 1
 
-    def record_failed_query(self):
+    def record_failed_query(self) -> None:
         self.failed_queries += 1
 
-    def record_token_usage(self, tokens: int):
+    def record_token_usage(self, tokens: int) -> None:
         self.token_usage.append(tokens)
 
     def get_summary(self) -> dict:

@@ -47,8 +47,8 @@ async def get_current_user(
     return user
 
 
-def require_role(role: str):
-    async def role_checker(user: User = Depends(get_current_user)):
+def require_role(role: str) -> callable:
+    async def role_checker(user: User = Depends(get_current_user)) -> User:
         if role not in user.roles:
             raise HTTPException(
                 status_code=status.HTTP_403_FORBIDDEN,

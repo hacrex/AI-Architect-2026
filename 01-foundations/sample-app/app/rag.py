@@ -11,7 +11,7 @@ logger = logging.getLogger(__name__)
 class RAGPipeline:
     """RAG pipeline handling retrieval and context assembly."""
 
-    def __init__(self):
+    def __init__(self) -> None:
         self.client = chromadb.PersistentClient(path=settings.chroma_persist_dir)
         self.collection = self.client.get_or_create_collection(
             name="knowledge_base",
